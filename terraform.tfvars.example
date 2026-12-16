@@ -12,6 +12,7 @@ subnet_ranges = {
   primary             = "10.0.0.0/24"
   pods_secondary      = "10.1.0.0/16"
   services_secondary  = "10.2.0.0/16"
+  vm_subnet           = "10.3.0.0/24"
 }
 
 cluster_name       = "main-cluster"
