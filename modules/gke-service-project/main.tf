@@ -1,10 +1,11 @@
 # Enable required APIs for the service project
 resource "google_project_service" "apis" {
   for_each = toset(var.gcp_services)
-  
+
   project = var.service_project_id
   service = each.value
 
+  disable_on_destroy         = false
   disable_dependent_services = false
 }
 
@@ -223,13 +224,13 @@ resource "google_container_cluster" "primary" {
     config_connector_config {
       enabled = false
     }
-    
+
   }
   # Enable Secret Manager
 
   secret_manager_config {
-      enabled = true
-    }
+    enabled = true
+  }
 
   # Enable binary authorization
   binary_authorization {
@@ -246,11 +247,11 @@ resource "google_container_cluster" "primary" {
 
 # Primary node pool
 resource "google_container_node_pool" "primary_nodes" {
-  name       = "${var.cluster_name}-primary-nodes"
-  project    = var.service_project_id
-  location   = var.region
-  cluster    = google_container_cluster.primary.name
-  
+  name     = "${var.cluster_name}-primary-nodes"
+  project  = var.service_project_id
+  location = var.region
+  cluster  = google_container_cluster.primary.name
+
   node_count = var.initial_node_count
 
   # Auto-scaling configuration
